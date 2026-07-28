@@ -1,97 +1,111 @@
-Overview
+# AI-Driven Multimodal Content Moderation for Child-Safe Digital Environments
 
-Content moderation systems must analyze both visual and textual signals to detect harmful or unsafe material. Traditional approaches often struggle with ambiguous multimodal content such as memes or posts where meaning emerges only from the interaction between image and text.
+## Overview
 
-This project addresses the challenge using:
+Content moderation systems must analyze both visual and textual signals to detect harmful or unsafe material. Traditional approaches often struggle with ambiguous multimodal content such as memes, where the harmful intent emerges only through the interaction between image and text.
 
-Efficient low-rank fine-tuning
+This project introduces **CAIF-CIM**, a lightweight CLIP-based multimodal framework designed for efficient and reliable harmful meme detection. The architecture combines novel cross-modal fusion modules with uncertainty-aware inference to improve both detection performance and deployment reliability.
 
-Cross-modal feature interaction
+The framework incorporates:
 
-Emotion-aware fusion
+- Multi-Scale Channel Attention (MSCA)
+- Context-Aware Intent Fusion (CAIF)
+- Dual Cross-Attention Refinement (DCA)
+- Confidence-Informed Modulation (CIM)
+- Entropy-aware Human-in-the-Loop (HITL)
+- Explainable AI using LIME
 
-Human-in-the-loop moderation
+---
 
-The result is a scalable moderation pipeline capable of identifying potentially harmful content while maintaining moderation reliability.
-Architecture
-<img width="6936" height="917" alt="NEW_CLIP_MODEL" src="https://github.com/user-attachments/assets/2a37488c-c830-4baf-92cd-3ce7d2e39e07" />
+## Key Features
 
-Key Features
-Multimodal Moderation
+### CLIP-Based Multimodal Representation
 
-The system jointly analyzes images and text using the pretrained representation capabilities of CLIP.
+The model jointly encodes images and text using pretrained **CLIP ViT-B/32** encoders, providing aligned visual and textual representations for multimodal reasoning.
 
-Efficient Fine-Tuning
+### Multi-Scale Channel Attention (MSCA)
 
-Low-Rank Adaptation (rank = 64) is used to fine-tune the multimodal encoder efficiently while reducing computational cost.
+Multi-scale convolutional attention captures both local and global contextual information using parallel convolution kernels before applying channel-wise attention to refine feature representations.
 
-Feature Interaction Matrix (FIM)
+### Context-Aware Intent Fusion (CAIF)
 
-A Feature Interaction Matrix captures relationships between image and text representations, enabling deeper cross-modal understanding.
+A learned context gate dynamically controls how textual information influences visual representations, enabling richer cross-modal feature interaction while preserving important visual cues.
 
-Emotion-Aware Fusion (EAF)
+### Dual Cross-Attention (DCA)
 
-Emotion signals are integrated during fusion to better capture contextual cues that may indicate harmful intent.
+Two sequential cross-attention stages recover visual details suppressed during fusion and further refine multimodal representations using contextual information from both modalities.
 
-Human-in-the-Loop (HITL)
+### Confidence-Informed Modulation (CIM)
 
-High-risk predictions are routed to human moderators, improving system reliability and reducing false positives.
+An auxiliary coarse prediction is used to modulate fused features before final classification, allowing the network to focus on more informative representations for difficult examples.
 
-Expected Accuracy Filtering
+### Human-in-the-Loop (HITL)
 
-During inference, Expected Accuracy Filtering (EAF) identifies uncertain predictions and flags them for manual review.
+Prediction uncertainty is estimated using entropy after temperature scaling. Low-confidence predictions are automatically referred to human moderators, improving moderation reliability.
 
-Dataset
+### Explainable AI
 
-Two datasets were used for training and evaluation:
+LIME-based explanations provide visual and textual attribution maps, making moderation decisions more transparent and interpretable.
 
-Custom Web-Scraped Dataset
+---
 
-A multimodal dataset was constructed by scraping Reddit posts containing images and captions to simulate real-world moderation scenarios.
+## Dataset
 
-Benchmark Dataset
+### Facebook Hateful Memes Dataset
 
-Evaluation was also conducted on the
-Facebook Hateful Memes Dataset, a standard benchmark for multimodal harmful content detection.
+The primary benchmark used for training and evaluation, consisting of image-text meme pairs where harmful intent arises from multimodal interaction.
 
-Results
-Metric	Score
-AUROC	0.68
+### Four-Class Hate Speech Dataset
 
-The results demonstrate the model's ability to detect harmful multimodal content while maintaining reasonable discrimination between safe and unsafe examples.
+The proposed architecture was additionally evaluated on a multi-class hate speech classification task to demonstrate its generalization capability.
 
-Tech Stack
+---
 
-Python
+## Results
 
-PyTorch
+| Metric | Score |
+|---------|------:|
+| Accuracy | **71.28%** |
+| AUROC | **0.7813** |
+| Precision | **0.5977** |
+| Recall | **0.7045** |
+| F1 Score | **0.6467** |
 
-Multimodal Transformers
+The proposed architecture achieves strong performance while adding only **~0.37M** additional parameters over the CLIP backbone, maintaining nearly identical inference latency.
 
-Efficient Fine-Tuning (Low-Rank Adaptation)
+---
 
-Web Scraping
+## Tech Stack
 
-Deep Learning
+- Python
+- PyTorch
+- OpenCLIP
+- Vision Transformers
+- Multi-Head Attention
+- LIME
+- NumPy
+- Pandas
+- OpenCV
+- Scikit-learn
 
-Applications
+---
 
-This system can be applied to:
+## Applications
 
-Social media content moderation
+- Social Media Content Moderation
+- Child Safety Monitoring
+- Multimodal Harmful Content Detection
+- AI-Assisted Moderation Systems
+- Explainable AI
+- Trustworthy AI Deployment
 
-Child safety monitoring systems
+---
 
-Multimodal harmful content detection
+## Future Improvements
 
-AI-assisted moderation tools
-
-Future Improvements
-
-Larger and more diverse training datasets
-
-Improved multimodal fusion architectures
-
-Active learning with human feedback
-
-Real-time moderation deployment
+- Larger and more diverse multimodal datasets
+- Retrieval-augmented multimodal reasoning
+- Active learning with human feedback
+- Real-time deployment optimization
+- Improved uncertainty estimation
+- Extension to video-based harmful content detection
